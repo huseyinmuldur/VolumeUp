@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=240, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VolumeUp</title>
+    <link rel="stylesheet" href="popup.css">
+    <style>
+        html, body {
+            width: 340px !important;
+            min-width: 340px !important;
+            max-width: 340px !important;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" style="width:340px;min-width:340px;max-width:340px;">
+        <div class="header">
+            <div class="logo">
+                <span class="icon">🔊</span>
+                <div class="title">
+                    <h1>VolumeUp</h1>
+                    <p>Ses Artırıcı</p>
+                </div>
+            </div>
+            <button id="openSettings" class="btn-gear" title="Ayarlar" aria-label="Ayarlar">⚙️</button>
+        </div>
+        <div class="presets">
+            <button class="chip" data-level="150">150%</button>
+            <button class="chip" data-level="200">200%</button>
+            <button class="chip" data-level="300">300%</button>
+            <button class="chip" data-level="450">450%</button>
+        </div>
+        <div class="volume-section">
+            <div class="volume-display">
+                <span class="volume-value" id="volumeValue">100%</span>
+                <span class="volume-label">Ses Seviyesi</span>
+            </div>
+            <div class="slider-container">
+                <input type="range" id="volumeSlider" min="100" max="600" value="100" step="10">
+                <div class="slider-labels">
+                    <span>100%</span>
+                    <span>600%</span>
+                </div>
+            </div>
+        </div>
+        <!-- Modal: Ayarlar -->
+        <div id="settingsModal" class="modal" aria-hidden="true">
+            <div class="modal-backdrop" id="closeSettings"></div>
+            <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+                <div class="modal-header">
+                    <h2 id="settingsTitle">Ayarlar</h2>
+                    <button id="closeSettingsBtn" class="btn-close" aria-label="Kapat">✕</button>
+                </div>
+                <div class="modal-content">
+                    <div class="section">
+                        <h3>Genel</h3>
+                        <div class="row split">
+                            <label class="switch-label" for="activeSwitch">Eklentiyi Etkinleştir</label>
+                            <label class="switch">
+                                <input type="checkbox" id="activeSwitch" class="active-switch">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="row split">
+                            <label class="switch-label" for="darkModeSwitch">Karanlık Mod</label>
+                            <label class="switch">
+                                <input type="checkbox" id="darkModeSwitch" class="darkmode-switch">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <h3>Ses İyileştirme</h3>
+                        <div class="row split">
+                            <label class="switch-label" for="bassBoost">Bas Güçlendirme</label>
+                            <label class="switch">
+                                <input type="checkbox" id="bassBoost">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="row split">
+                            <label class="switch-label" for="limiter">Limiter (Tiz Kırpma Önleyici)</label>
+                            <label class="switch">
+                                <input type="checkbox" id="limiter">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="section">
+                        <h3>Kapsam ve Site</h3>
+                        <div class="row">
+                            <select id="siteScope">
+                                <option value="tab">Sadece Bu Sekme</option>
+                                <option value="site">Bu Site</option>
+                                <option value="all">Tüm Sekmeler</option>
+                            </select>
+                            <button id="saveSitePreset" class="btn-mini">Kaydet</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="resetBtn" class="btn-reset">
+                <span class="btn-icon">↺</span>
+                <span>Sıfırla</span>
+            </button>
+        </div>
+        <div class="status">
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html> 
