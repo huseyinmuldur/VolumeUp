@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!volumeSlider || !volumeValue) return;
         volumeSlider.value = 100;
         safeSetText(volumeValue, '100%');
-        saveSettings(100, false);
+        saveSettings(100, true); // Keep extension active, just reset volume to 100%
         chrome.tabs?.query({ active: true, currentWindow: true }, (tabs) => {
             if (tabs && tabs[0]) {
                 try {
@@ -207,10 +207,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         return;
                     }
                     chrome.tabs.sendMessage(tabs[0].id, {
-                        action: 'resetVolume'
+                        action: 'applyVolumeBoost',
+                        volumeLevel: 100,
+                        options: { source: 'popup', message: 'Ses seviyesi %100\'e sıfırlandı' }
                     }, (resp) => {
                         if (!chrome.runtime.lastError) {
-                            showStatus('Ses seviyesi sıfırlandı', 'info');
+                            showStatus('Ses seviyesi %100\'e sıfırlandı', 'info');
                         }
                     });
                 } catch {
